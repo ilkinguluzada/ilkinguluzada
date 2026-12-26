@@ -1,9 +1,11 @@
+<p>
 <a href="https://ilkin-guluzada.com">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/hero-narrow.svg">
     <img src="./assets/hero.svg" width="100%" alt="Ilkin Guluzada, Forward-Deployed Engineer in Baku. I embed with your team and ship LLMs to production. An animated index of cards lights up the ones that answer each question.">
   </picture>
 </a>
+</p>
 
 I work alongside the people who own a workflow and take AI from a real problem to a system running in production: agents, RAG pipelines, and the evals and monitoring that keep them reliable. I'm a Senior Software Engineer at Grapevine Tech, and I build AI products of my own.
 
