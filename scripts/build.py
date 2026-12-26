@@ -48,13 +48,14 @@ voice=Face('archivo-voice.woff2',wght=700,wdth=75); mono=Face('jetbrains-mono.wo
 
 # (kind, name lines, query that retrieves it)
 R={
-'grapevine':('role 2023-now',['Grapevine Tech'],0),'ai':('skills',['AI & LLM','engineering'],0),'ops':('skills',['LLM deployment','& evals'],0),
+'agents':('skills',['Agents & RAG'],0),'ai':('skills',['AI & LLM','engineering'],0),'ops':('skills',['LLM deployment','& evals'],0),
 'finaps':('AI product',['Finaps'],1),'createcv':('AI product',['CreateCV'],1),'scrummy':('AI product',['Scrummy'],1),'tryveo':('AI product',['TryVeo'],1),'strongy':('AI product',['Strongy'],1),
 'udemy':('highlight',['100K+ developers','taught'],2),'mern':('course',['MERN Stack -','Complete Blog'],2),'figma':('course',['Mastering UI/UX','using Figma'],2),'html':('course',['Mastering HTML'],2),'deno':('course',['Mastering Deno'],2),
 'years':('highlight',['12 years building','software'],None),'aws':('highlight',['AWS Certified','Cloud Practitioner'],None),'edu':('highlight',['BSc CS, MBA'],None),
 'web':('skills',['Web & mobile'],None),'apis':('skills',['APIs & data'],None),'cloud':('skills',['Cloud & DevOps'],None),'product':('skills',['Product & UI'],None),
-'pasha':('role 2021-2023',['Pasha Bank'],None),'travolic':('role 2019-2021',['Travolic'],None),'azer':('role 2017-2019',['Azerconnect'],None),'cstreet':('role 2015-2017',['CStreet Media'],None),
-'crbn':('role 2014-2015',['CRBN Tech'],None),'jagaad':('role 2022-2024',['Jagaad Academy'],None),'ask':('retrieval demo',['Ask the index'],None),'yt':('teaching',['Ilkin Dev','on YouTube'],None),
+'practices':('skills',['Practices','& tooling'],None),'fagent':('AI feature',['Finaps Agent'],None),'fapply':('AI feature',['Smart AI Apply'],None),'fscrum':('AI feature',['AI Scrum Master'],None),'fmodels':('AI feature',['135+ AI models'],None),
+'mysql':('post',['Indexes in MySQL'],None),'oop':('post',['Object-Oriented','JavaScript'],None),
+'ask':('retrieval demo',['Ask the index'],None),'yt':('teaching',['Ilkin Dev','on YouTube'],None),
 }
 Q=['who ships LLMs to production?','what has Ilkin built?','who taught 100K+ developers?']
 CNT=['3 matches','5 matches','5 matches']
@@ -133,34 +134,17 @@ def hero(file,W,H,texts,barcfg,grid,cam,fades):
 def fade(i,x1,y1,x2,y2,x,y,w,h,a=1):
     return (f'<linearGradient id="g{i}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"><stop offset="0" stop-color="{G}" stop-opacity="{a}"/><stop offset="1" stop-color="{G}" stop-opacity="0"/></linearGradient>',f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#g{i})"/>')
 
-wide=[['jagaad','html','deno','edu'],['udemy','mern','figma','aws'],['years','tryveo','strongy','ask'],['finaps','createcv','scrummy','yt'],['grapevine','ai','ops','web'],['cloud','apis','product','pasha'],['travolic','azer','cstreet','crbn']]
+wide=[['mysql','html','deno','edu'],['udemy','mern','figma','aws'],['years','tryveo','strongy','ask'],['finaps','createcv','scrummy','yt'],['agents','ai','ops','web'],['cloud','apis','product','practices'],['fagent','fapply','fscrum','fmodels']]
 hero('hero.svg',880,470,
  [(voice,'Ilkin Guluzada',40,62,27,T1,0)]+[(head,t,40,125+i*48,46,T1,-.025) for i,t in enumerate(['I embed with','your team and','ship LLMs to','production.'])]
  +[(body,t,40,310+i*23,16,T2,0) for i,t in enumerate(['Forward-Deployed Engineer in Baku.','LLM agents, RAG and evals, built on','twelve years of full-stack engineering.'])],
  dict(x=40,y=384,w=304,h=42,fs=14,cs=12,count=lambda w:(41,454)),
  wide,dict(rz=-12,rx=38,d=1500,s=.735,cx=682,cy=238,ox=2,oy=3.5),
  [fade(1,0,0,0,1,330,0,550,34),fade(2,0,1,0,0,330,390,550,80)])
-nar=[['jagaad','edu','ask'],['udemy','mern','aws'],['deno','html','figma'],['tryveo','strongy','years'],['finaps','createcv','scrummy'],['grapevine','ai','ops'],['cloud','apis','web'],['pasha','travolic','azer']]
+nar=[['mysql','edu','ask'],['udemy','mern','aws'],['deno','html','figma'],['tryveo','strongy','years'],['finaps','createcv','scrummy'],['agents','ai','ops'],['cloud','apis','web'],['fagent','fapply','fscrum']]
 hero('hero-narrow.svg',400,652,
  [(voice,'Ilkin Guluzada',24,48,24,T1,0)]+[(head,t,24,102+i*41,39,T1,-.025) for i,t in enumerate(['I embed with your','team and ship LLMs','to production.'])]
  +[(body,t,24,222+i*23,16.5,T2,0) for i,t in enumerate(['Forward-Deployed Engineer in Baku.','LLM agents, RAG and evals, built on','twelve years of full-stack engineering.'])],
  dict(x=24,y=288,w=352,h=44,fs=14.5,cs=12.5,count=lambda w:(25,354)),
  nar,dict(rz=-9,rx=36,d=1500,s=.585,cx=200,cy=514,ox=1.48,oy=3.75),
  [fade(1,0,0,0,1,0,363,400,34),fade(2,0,1,0,0,0,630,400,22),('',f'<rect width="400" height="364" fill="{G}"/>')])
-
-ROLES=[('Grapevine Tech','Senior Software Engineer',2023,2027,'2023 to now'),('Jagaad Academy','Frontend Coach',2022,2024,'2022 to 2024'),('Pasha Bank','Lead of Front-end Engineering',2021,2023,'2021 to 2023'),('Travolic','Lead Full-Stack Engineer',2019,2021,'2019 to 2021'),('Azerconnect','Senior Software Engineer',2017,2019,'2017 to 2019'),('CStreet Media','Lead Software Engineer',2015,2017,'2015 to 2017'),('CRBN Tech','Software Engineer',2014,2015,'2014 to 2015')]
-def timeline(file,W,narrow):
-    pad=24 if narrow else 40; rowh=56 if narrow else 42; top=52; H=top+rowh*7+(14 if narrow else 22); X=lambda y:pad+(y-2014)/13*(W-2*pad)
-    s=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img"><title>Experience, 2014 to now</title><rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="15.5" fill="{G}" stroke="{LINE}"/>']
-    for y in range(2014,2027,4 if narrow else 2):
-        s.append(f'<path stroke="#2b322e" d="M{X(y):.1f} {top-10}V{H-16}"/><path fill="{T4}" d="{mono.path(str(y),X(y),30,12)}"/>')
-    for i,(co,ti,a,b,yr) in enumerate(ROLES):
-        y=top+i*rowh; x0,x1=X(a),X(b)-4; lit=i==0; bh=12 if narrow else 26; by=y+(30 if narrow else 4)
-        s.append(f'<rect x="{x0:.1f}" y="{by}" width="{x1-x0:.1f}" height="{bh}" rx="{4 if narrow else 6}" fill="{T1 if lit else "#2b322e"}" stroke="{T1 if lit else "#4a534d"}"/>')
-        fc,ft=(16.5,13.5) if narrow else (17.5,14.5); wc=voice.width(co,fc); wt=body.width(ti,ft); tot=wc+10+wt; ty=y+(21 if narrow else 22)
-        if narrow: lx=min(x0,W-pad-tot)
-        else: lx=x1+12 if x1+12+tot<W-pad else x0-12-tot
-        # keep year lines from running through the words
-        s.append(f'<rect x="{lx-4:.1f}" y="{ty-16}" width="{tot+8:.1f}" height="22" fill="{G}"/><path fill="{T1}" d="{voice.path(co,lx,ty,fc)}"/><path fill="{"#b7bcb4"}" d="{body.path(ti,lx+wc+10,ty,ft)}"/>')
-    s.append('</svg>'); open(f'{OUT}/{file}','w').write('\n'.join(s))
-timeline('experience.svg',880,False); timeline('experience-narrow.svg',400,True)
